@@ -21,21 +21,21 @@
 
 ## 组件列表
 
-| 布局 | 表单 | 数据展示 | 反馈 | 导航/其他 |
-| --- | --- | --- | --- | --- |
-| Box | Button | Avatar | Alert | Accordion |
-| Flex | Checkbox | AvatarGroup | Spinner | Modal |
-| Grid | Input | Badge | Rating | Popup |
-| Stack | NumberInput | Card | Toast | Tabs |
-| Center | PasswordInput | Code | - | Dropdown |
-| Group | PinInput | Heading | - | PageContainer |
-| AspectRatio | Radio | Highlight | - | - |
-| ScrollArea | SegmentedControl | List | - | - |
-| - | Switch | Separator | - | - |
-| - | Textarea | Text | - | - |
-| - | Link | Divider | - | - |
-| - | - | Steps | - | - |
-| - | - | Icon（含 30+ 图标） | - | - |
+| 布局        | 表单             | 数据展示            | 反馈    | 导航/其他     |
+| ----------- | ---------------- | ------------------- | ------- | ------------- |
+| Box         | Button           | Avatar              | Alert   | Accordion     |
+| Flex        | Checkbox         | AvatarGroup         | Spinner | Modal         |
+| Grid        | Input            | Badge               | Rating  | Popup         |
+| Stack       | NumberInput      | Card                | Toast   | Tabs          |
+| Center      | PasswordInput    | Code                | -       | Dropdown      |
+| Group       | PinInput         | Heading             | -       | PageContainer |
+| AspectRatio | Radio            | Highlight           | -       | -             |
+| ScrollArea  | SegmentedControl | List                | -       | -             |
+| -           | Switch           | Separator           | -       | -             |
+| -           | Textarea         | Text                | -       | -             |
+| -           | Link             | Divider             | -       | -             |
+| -           | -                | Steps               | -       | -             |
+| -           | -                | Icon（含 30+ 图标） | -       | -             |
 
 ## 安装
 
@@ -81,11 +81,7 @@ export default function App() {
 import { NativeUIProvider, darkTheme } from 'kra-ui';
 
 export default function App() {
-  return (
-    <NativeUIProvider theme={darkTheme}>
-      {/* your app */}
-    </NativeUIProvider>
-  );
+  return <NativeUIProvider theme={darkTheme}>{/* your app */}</NativeUIProvider>;
 }
 ```
 

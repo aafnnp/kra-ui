@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { Box, Checkbox, NativeUIProvider } from "kra-ui";
+import React, { useState } from 'react';
+import { Box, Checkbox, NativeUIProvider } from 'kra-ui';
 
 /**
  * Checkbox 基础示例

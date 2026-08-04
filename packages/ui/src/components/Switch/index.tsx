@@ -1,10 +1,10 @@
 import React from 'react';
-import {Switch as RNSwitch, type SwitchProps as RNSwitchProps} from 'react-native';
-import {useTheme} from '@shopify/restyle';
-import type {Theme} from '../../theme';
+import { Switch as RNSwitch, type SwitchProps as RNSwitchProps } from 'react-native';
+import { useTheme } from '@shopify/restyle';
+import type { Theme } from '../../theme';
 import Box from '../Box';
 import Text from '../Text';
-import type {BoxProps} from '../Box';
+import type { BoxProps } from '../Box';
 
 const scaleMap = {
   sm: 0.8,
@@ -54,14 +54,15 @@ function Switch({
       alignItems="center"
       justifyContent="space-between"
       opacity={finalDisabled ? 0.5 : 1}
-      {...containerProps}>
+      {...containerProps}
+    >
       {label && (
         <Text variant="body" marginRight="s">
           {label}
         </Text>
       )}
       <Box flexDirection="row" alignItems="center">
-        <Box style={{transform: [{scale}]}}>
+        <Box style={{ transform: [{ scale }] }}>
           <RNSwitch
             value={value}
             disabled={finalDisabled}

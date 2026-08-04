@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 
 export type SvgProps = React.SVGProps<SVGSVGElement>;
 
@@ -15,19 +15,15 @@ export const Path = React.forwardRef<SVGPathElement, React.SVGProps<SVGPathEleme
   },
 );
 
-export const G = React.forwardRef<SVGGElement, React.SVGProps<SVGGElement>>(function G(
-  props,
-  ref,
-) {
+export const G = React.forwardRef<SVGGElement, React.SVGProps<SVGGElement>>(function G(props, ref) {
   return <g ref={ref} {...props} />;
 });
 
-export const Circle = React.forwardRef<
-  SVGCircleElement,
-  React.SVGProps<SVGCircleElement>
->(function Circle(props, ref) {
-  return <circle ref={ref} {...props} />;
-});
+export const Circle = React.forwardRef<SVGCircleElement, React.SVGProps<SVGCircleElement>>(
+  function Circle(props, ref) {
+    return <circle ref={ref} {...props} />;
+  },
+);
 
 export const Line = React.forwardRef<SVGLineElement, React.SVGProps<SVGLineElement>>(
   function Line(props, ref) {
@@ -35,12 +31,11 @@ export const Line = React.forwardRef<SVGLineElement, React.SVGProps<SVGLineEleme
   },
 );
 
-export const Polyline = React.forwardRef<
-  SVGPolylineElement,
-  React.SVGProps<SVGPolylineElement>
->(function Polyline(props, ref) {
-  return <polyline ref={ref} {...props} />;
-});
+export const Polyline = React.forwardRef<SVGPolylineElement, React.SVGProps<SVGPolylineElement>>(
+  function Polyline(props, ref) {
+    return <polyline ref={ref} {...props} />;
+  },
+);
 
 export const Rect = React.forwardRef<SVGRectElement, React.SVGProps<SVGRectElement>>(
   function Rect(props, ref) {
@@ -48,11 +43,10 @@ export const Rect = React.forwardRef<SVGRectElement, React.SVGProps<SVGRectEleme
   },
 );
 
-export const Polygon = React.forwardRef<
-  SVGPolygonElement,
-  React.SVGProps<SVGPolygonElement>
->(function Polygon(props, ref) {
-  return <polygon ref={ref} {...props} />;
-});
+export const Polygon = React.forwardRef<SVGPolygonElement, React.SVGProps<SVGPolygonElement>>(
+  function Polygon(props, ref) {
+    return <polygon ref={ref} {...props} />;
+  },
+);
 
 export default Svg;

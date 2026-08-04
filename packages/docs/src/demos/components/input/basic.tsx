@@ -1,5 +1,5 @@
-import React from "react";
-import { Box, Input, NativeUIProvider } from "kra-ui";
+import React from 'react';
+import { Box, Input, NativeUIProvider } from 'kra-ui';
 
 /**
  * Input 基础示例

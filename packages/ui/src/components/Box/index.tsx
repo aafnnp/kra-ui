@@ -1,5 +1,5 @@
-import {createBox} from '@shopify/restyle';
-import type {Theme} from '../../theme';
+import { createBox } from '@shopify/restyle';
+import type { Theme } from '../../theme';
 
 /**
  * 基础布局容器

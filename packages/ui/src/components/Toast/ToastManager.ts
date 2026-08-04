@@ -1,4 +1,10 @@
-import type { ToastConfig, ToastItem, ToastPlacement, ToastShowOptions, ToastStatus } from './types';
+import type {
+  ToastConfig,
+  ToastItem,
+  ToastPlacement,
+  ToastShowOptions,
+  ToastStatus,
+} from './types';
 
 export interface ToastManagerDeps {
   now: () => number;
@@ -6,7 +12,10 @@ export interface ToastManagerDeps {
 }
 
 export const defaultToastConfig: Required<
-  Pick<ToastConfig, 'maxVisible' | 'defaultDuration' | 'placement' | 'closable' | 'enableDedup' | 'dedupInterval'>
+  Pick<
+    ToastConfig,
+    'maxVisible' | 'defaultDuration' | 'placement' | 'closable' | 'enableDedup' | 'dedupInterval'
+  >
 > = {
   maxVisible: 3,
   defaultDuration: 3000,
@@ -21,18 +30,18 @@ export interface ToastState {
 }
 
 export type ToastAction =
-  | {type: 'ADD'; item: ToastItem}
-  | {type: 'DISMISS'; id: string}
-  | {type: 'CLEAR_ALL'};
+  | { type: 'ADD'; item: ToastItem }
+  | { type: 'DISMISS'; id: string }
+  | { type: 'CLEAR_ALL' };
 
 export function toastReducer(state: ToastState, action: ToastAction): ToastState {
   switch (action.type) {
     case 'ADD':
-      return {toasts: [...state.toasts, action.item]};
+      return { toasts: [...state.toasts, action.item] };
     case 'DISMISS':
-      return {toasts: state.toasts.filter(t => t.id !== action.id)};
+      return { toasts: state.toasts.filter((t) => t.id !== action.id) };
     case 'CLEAR_ALL':
-      return {toasts: []};
+      return { toasts: [] };
     default:
       return state;
   }
@@ -82,7 +91,7 @@ export function findDedupTarget(
     return undefined;
   }
 
-  return toasts.find(t => {
+  return toasts.find((t) => {
     const withinWindow = now - t.createdAt <= resolved.dedupInterval;
     return withinWindow && t.message === candidate.message && t.status === candidate.status;
   });
@@ -94,8 +103,7 @@ export function getVisibleToasts(
   config?: ToastConfig,
 ): ToastItem[] {
   const resolved = resolveToastConfig(config);
-  const filtered = toasts.filter(t => t.placement === placement);
+  const filtered = toasts.filter((t) => t.placement === placement);
   filtered.sort((a, b) => a.createdAt - b.createdAt);
   return filtered.slice(0, resolved.maxVisible);
 }
-

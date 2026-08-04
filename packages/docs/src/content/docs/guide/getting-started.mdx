@@ -23,7 +23,7 @@ npm install kra-ui @shopify/restyle
 在应用根组件中使用 `NativeUIProvider`：
 
 ```tsx
-import { NativeUIProvider } from "kra-ui";
+import { NativeUIProvider } from 'kra-ui';
 
 export default function App() {
   return <NativeUIProvider>{/* 你的应用内容 */}</NativeUIProvider>;
@@ -33,7 +33,7 @@ export default function App() {
 ## 使用组件
 
 ```tsx
-import { Box, Text, Button, Card } from "kra-ui";
+import { Box, Text, Button, Card } from 'kra-ui';
 
 function MyScreen() {
   return (
@@ -48,7 +48,7 @@ function MyScreen() {
         label="点击我"
         variant="filled"
         marginTop="m"
-        onPress={() => console.log("clicked")}
+        onPress={() => console.log('clicked')}
       />
     </Box>
   );
@@ -60,16 +60,13 @@ function MyScreen() {
 通过 `useColorMode` hook 切换主题：
 
 ```tsx
-import { useColorMode, Button } from "kra-ui";
+import { useColorMode, Button } from 'kra-ui';
 
 function ThemeToggle() {
   const { colorMode, toggleColorMode } = useColorMode();
 
   return (
-    <Button
-      label={colorMode === "light" ? "切换暗色" : "切换亮色"}
-      onPress={toggleColorMode}
-    />
+    <Button label={colorMode === 'light' ? '切换暗色' : '切换亮色'} onPress={toggleColorMode} />
   );
 }
 ```
@@ -79,14 +76,14 @@ function ThemeToggle() {
 传入自定义主题覆盖默认值：
 
 ```tsx
-import { createTheme } from "@shopify/restyle";
-import { NativeUIProvider, theme as defaultTheme } from "kra-ui";
+import { createTheme } from '@shopify/restyle';
+import { NativeUIProvider, theme as defaultTheme } from 'kra-ui';
 
 const customTheme = createTheme({
   ...defaultTheme,
   colors: {
     ...defaultTheme.colors,
-    primary: "#FF6B6B",
+    primary: '#FF6B6B',
   },
 });
 

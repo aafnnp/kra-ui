@@ -1,11 +1,11 @@
-import React, { useState } from "react";
-import { Box, NativeUIProvider, Textarea } from "kra-ui";
+import React, { useState } from 'react';
+import { Box, NativeUIProvider, Textarea } from 'kra-ui';
 
 /**
  * Textarea 基础示例
  */
 function TextareaBasicDemo() {
-  const [value, setValue] = useState("");
+  const [value, setValue] = useState('');
 
   return (
     <NativeUIProvider>

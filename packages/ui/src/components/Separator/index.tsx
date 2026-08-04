@@ -1,7 +1,7 @@
 import React from 'react';
 import Box from '../Box';
 import Text from '../Text';
-import type {BoxProps} from '../Box';
+import type { BoxProps } from '../Box';
 
 export interface SeparatorProps extends Omit<BoxProps, 'height' | 'width'> {
   /** 方向：水平或垂直 */
@@ -16,12 +16,7 @@ export interface SeparatorProps extends Omit<BoxProps, 'height' | 'width'> {
  * 分隔符组件
  * 支持带文字标签的分隔线
  */
-function Separator({
-  orientation = 'horizontal',
-  label,
-  thickness = 1,
-  ...rest
-}: SeparatorProps) {
+function Separator({ orientation = 'horizontal', label, thickness = 1, ...rest }: SeparatorProps) {
   const isHorizontal = orientation === 'horizontal';
 
   if (!isHorizontal) {
@@ -49,11 +44,7 @@ function Separator({
   }
 
   return (
-    <Box
-      flexDirection="row"
-      alignItems="center"
-      marginVertical="s"
-      {...rest}>
+    <Box flexDirection="row" alignItems="center" marginVertical="s" {...rest}>
       <Box flex={1} height={thickness} backgroundColor="divider" />
       <Text variant="caption" marginHorizontal="s">
         {label}

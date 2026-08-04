@@ -27,12 +27,11 @@ function ensureApi(): ToastApi {
 }
 
 export const toast: ToastApi = {
-  show: options => ensureApi().show(options),
-  dismiss: id => ensureApi().dismiss(id),
+  show: (options) => ensureApi().show(options),
+  dismiss: (id) => ensureApi().dismiss(id),
   clearAll: () => ensureApi().clearAll(),
-  info: options => ensureApi().info(options),
-  success: options => ensureApi().success(options),
-  warning: options => ensureApi().warning(options),
-  error: options => ensureApi().error(options),
+  info: (options) => ensureApi().info(options),
+  success: (options) => ensureApi().success(options),
+  warning: (options) => ensureApi().warning(options),
+  error: (options) => ensureApi().error(options),
 };
-

@@ -1,5 +1,5 @@
-import {createText} from '@shopify/restyle';
-import type {Theme} from '../../theme';
+import { createText } from '@shopify/restyle';
+import type { Theme } from '../../theme';
 
 /**
  * 文本组件

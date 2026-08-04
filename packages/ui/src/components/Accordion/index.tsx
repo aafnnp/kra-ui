@@ -1,11 +1,4 @@
-import React, {
-  createContext,
-  useContext,
-  useState,
-  useCallback,
-  useMemo,
-  useEffect,
-} from 'react';
+import React, { createContext, useContext, useState, useCallback, useMemo, useEffect } from 'react';
 import { Pressable } from 'react-native';
 import Animated, {
   useSharedValue,
@@ -200,16 +193,15 @@ function Accordion({
 
   return (
     <AccordionContext.Provider value={contextValue}>
-      <Box
-        {...containerStyle}
-        {...rest}
-      >
+      <Box {...containerStyle} {...rest}>
         {React.Children.map(children, (child, index) => (
-          <AccordionItemIndexContext.Provider value={index}>{child}</AccordionItemIndexContext.Provider>
+          <AccordionItemIndexContext.Provider value={index}>
+            {child}
+          </AccordionItemIndexContext.Provider>
         ))}
       </Box>
     </AccordionContext.Provider>
-  )
+  );
 }
 
 export interface AccordionItemProps extends BoxProps {
@@ -231,7 +223,13 @@ export interface AccordionItemProps extends BoxProps {
  * 手风琴子项组件
  * 包含可点击的标题栏和可折叠的内容区，使用 reanimated 实现平滑动画
  */
-function AccordionItem({ title, isDisabled = false, renderHeader, children, ...rest }: AccordionItemProps) {
+function AccordionItem({
+  title,
+  isDisabled = false,
+  renderHeader,
+  children,
+  ...rest
+}: AccordionItemProps) {
   const {
     expandedIndices,
     toggle,
@@ -292,7 +290,7 @@ function AccordionItem({ title, isDisabled = false, renderHeader, children, ...r
 
   const headerBg =
     variant === 'filled'
-      ? theme.accordionHeaderVariants?.filled?.backgroundColor ?? 'transparent'
+      ? (theme.accordionHeaderVariants?.filled?.backgroundColor ?? 'transparent')
       : 'transparent';
 
   const canRenderContent = useMemo(() => {
@@ -307,10 +305,7 @@ function AccordionItem({ title, isDisabled = false, renderHeader, children, ...r
   }, [canRenderContent, isExpanded, unmountOnCollapse]);
 
   return (
-    <Box
-      {...itemStyle}
-      {...rest}
-    >
+    <Box {...itemStyle} {...rest}>
       {renderHeader ? (
         renderHeader({
           title,
@@ -335,10 +330,7 @@ function AccordionItem({ title, isDisabled = false, renderHeader, children, ...r
             style={{ backgroundColor: headerBg }}
             opacity={isDisabled ? 0.5 : 1}
           >
-            <Text
-              fontWeight="600"
-              flex={1}
-            >
+            <Text fontWeight="600" flex={1}>
               {title}
             </Text>
             <Animated.View style={arrowAnimatedStyle}>
@@ -349,28 +341,16 @@ function AccordionItem({ title, isDisabled = false, renderHeader, children, ...r
       )}
 
       <Animated.View style={contentAnimatedStyle}>
-        <Box
-          position="absolute"
-          width="100%"
-          onLayout={handleContentLayout}
-        >
-          <Box
-            padding="m"
-            paddingTop="0"
-          >
+        <Box position="absolute" width="100%" onLayout={handleContentLayout}>
+          <Box padding="m" paddingTop="0">
             {shouldRenderChildren ? children : null}
           </Box>
         </Box>
       </Animated.View>
 
-      {variant !== 'separated' && (
-        <Box
-          height={1}
-          backgroundColor="border"
-        />
-      )}
+      {variant !== 'separated' && <Box height={1} backgroundColor="border" />}
     </Box>
-  )
+  );
 }
 
 type AccordionComponent = React.FC<AccordionProps> & {

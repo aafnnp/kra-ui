@@ -1,5 +1,5 @@
-import React from "react";
-import { Badge, Box, NativeUIProvider } from "kra-ui";
+import React from 'react';
+import { Badge, Box, NativeUIProvider } from 'kra-ui';
 
 /**
  * Badge 基础示例

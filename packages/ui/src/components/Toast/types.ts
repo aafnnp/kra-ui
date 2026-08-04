@@ -51,4 +51,3 @@ export interface ToastItem {
   actionLabel?: string;
   onActionPress?: () => void;
 }
-

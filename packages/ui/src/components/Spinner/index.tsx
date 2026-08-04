@@ -1,9 +1,9 @@
 import React from 'react';
-import {ActivityIndicator, type ActivityIndicatorProps} from 'react-native';
-import {useTheme} from '@shopify/restyle';
-import type {Theme} from '../../theme';
+import { ActivityIndicator, type ActivityIndicatorProps } from 'react-native';
+import { useTheme } from '@shopify/restyle';
+import type { Theme } from '../../theme';
 import Center from '../Center';
-import type {BoxProps} from '../Box';
+import type { BoxProps } from '../Box';
 
 const sizeMap = {
   sm: 'small' as const,
@@ -22,21 +22,12 @@ export interface SpinnerProps extends BoxProps {
 /**
  * 加载指示器组件
  */
-function Spinner({
-  size = 'sm',
-  colorKey = 'primary',
-  indicatorProps,
-  ...rest
-}: SpinnerProps) {
+function Spinner({ size = 'sm', colorKey = 'primary', indicatorProps, ...rest }: SpinnerProps) {
   const theme = useTheme<Theme>();
 
   return (
     <Center {...rest}>
-      <ActivityIndicator
-        size={sizeMap[size]}
-        color={theme.colors[colorKey]}
-        {...indicatorProps}
-      />
+      <ActivityIndicator size={sizeMap[size]} color={theme.colors[colorKey]} {...indicatorProps} />
     </Center>
   );
 }

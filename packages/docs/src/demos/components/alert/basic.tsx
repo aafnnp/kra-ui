@@ -1,5 +1,5 @@
-import React from "react";
-import { Alert, Box, Button, NativeUIProvider } from "kra-ui";
+import React from 'react';
+import { Alert, Box, Button, NativeUIProvider } from 'kra-ui';
 
 /**
  * Alert 基础示例

@@ -1,5 +1,5 @@
-import React from "react";
-import { Box, Grid, NativeUIProvider, Text } from "kra-ui";
+import React from 'react';
+import { Box, Grid, NativeUIProvider, Text } from 'kra-ui';
 
 /**
  * Grid 基础示例

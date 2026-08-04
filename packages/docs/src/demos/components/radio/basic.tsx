@@ -1,11 +1,11 @@
-import React, { useState } from "react";
-import { Box, NativeUIProvider, Radio, RadioGroup } from "kra-ui";
+import React, { useState } from 'react';
+import { Box, NativeUIProvider, Radio, RadioGroup } from 'kra-ui';
 
 /**
  * Radio 基础示例
  */
 function RadioBasicDemo() {
-  const [value, setValue] = useState("apple");
+  const [value, setValue] = useState('apple');
 
   return (
     <NativeUIProvider>

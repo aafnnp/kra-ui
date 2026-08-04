@@ -1,5 +1,5 @@
-import React from "react";
-import { Accordion, NativeUIProvider, Text } from "kra-ui";
+import React from 'react';
+import { Accordion, NativeUIProvider, Text } from 'kra-ui';
 
 /**
  * Accordion 基础示例

@@ -1,132 +1,132 @@
-import { accordionBasicSource } from "./sources/accordion";
-import { alertBasicSource } from "./sources/alert";
-import { avatarBasicSource } from "./sources/avatar";
-import { badgeBasicSource } from "./sources/badge";
-import { buttonBasicSource } from "./sources/button";
-import { checkboxBasicSource } from "./sources/checkbox";
-import { gridBasicSource } from "./sources/grid";
-import { inputBasicSource } from "./sources/input";
-import { modalBasicSource } from "./sources/modal";
-import { radioBasicSource } from "./sources/radio";
-import { stackBasicSource } from "./sources/stack";
-import { tabsBasicSource } from "./sources/tabs";
-import { textareaBasicSource } from "./sources/textarea";
-import { toastBasicSource } from "./sources/toast";
+import { accordionBasicSource } from './sources/accordion';
+import { alertBasicSource } from './sources/alert';
+import { avatarBasicSource } from './sources/avatar';
+import { badgeBasicSource } from './sources/badge';
+import { buttonBasicSource } from './sources/button';
+import { checkboxBasicSource } from './sources/checkbox';
+import { gridBasicSource } from './sources/grid';
+import { inputBasicSource } from './sources/input';
+import { modalBasicSource } from './sources/modal';
+import { radioBasicSource } from './sources/radio';
+import { stackBasicSource } from './sources/stack';
+import { tabsBasicSource } from './sources/tabs';
+import { textareaBasicSource } from './sources/textarea';
+import { toastBasicSource } from './sources/toast';
 
 /**
  * Demo 注册表最小实现
  */
 export const demoRegistry = {
-  "modal-basic": {
-    load: () => import("./components/modal/basic"),
+  'modal-basic': {
+    load: () => import('./components/modal/basic'),
     source: modalBasicSource,
     meta: {
-      title: "Modal 基础示例",
-      description: "展示 Modal 的最小可运行用法。",
+      title: 'Modal 基础示例',
+      description: '展示 Modal 的最小可运行用法。',
     },
   },
-  "toast-basic": {
-    load: () => import("./components/toast/basic"),
+  'toast-basic': {
+    load: () => import('./components/toast/basic'),
     source: toastBasicSource,
     meta: {
-      title: "Toast 基础示例",
-      description: "展示 Toast 的最小可运行用法。",
+      title: 'Toast 基础示例',
+      description: '展示 Toast 的最小可运行用法。',
     },
   },
-  "tabs-basic": {
-    load: () => import("./components/tabs/basic"),
+  'tabs-basic': {
+    load: () => import('./components/tabs/basic'),
     source: tabsBasicSource,
     meta: {
-      title: "Tabs 基础示例",
-      description: "展示 Tabs 的最小可运行用法。",
+      title: 'Tabs 基础示例',
+      description: '展示 Tabs 的最小可运行用法。',
     },
   },
-  "accordion-basic": {
-    load: () => import("./components/accordion/basic"),
+  'accordion-basic': {
+    load: () => import('./components/accordion/basic'),
     source: accordionBasicSource,
     meta: {
-      title: "Accordion 基础示例",
-      description: "展示 Accordion 的最小可运行用法。",
+      title: 'Accordion 基础示例',
+      description: '展示 Accordion 的最小可运行用法。',
     },
   },
-  "alert-basic": {
-    load: () => import("./components/alert/basic"),
+  'alert-basic': {
+    load: () => import('./components/alert/basic'),
     source: alertBasicSource,
     meta: {
-      title: "Alert 基础示例",
-      description: "展示 Alert 的最小可运行用法。",
+      title: 'Alert 基础示例',
+      description: '展示 Alert 的最小可运行用法。',
     },
   },
-  "avatar-basic": {
-    load: () => import("./components/avatar/basic"),
+  'avatar-basic': {
+    load: () => import('./components/avatar/basic'),
     source: avatarBasicSource,
     meta: {
-      title: "Avatar 基础示例",
-      description: "展示 Avatar 的最小可运行用法。",
+      title: 'Avatar 基础示例',
+      description: '展示 Avatar 的最小可运行用法。',
     },
   },
-  "badge-basic": {
-    load: () => import("./components/badge/basic"),
+  'badge-basic': {
+    load: () => import('./components/badge/basic'),
     source: badgeBasicSource,
     meta: {
-      title: "Badge 基础示例",
-      description: "展示 Badge 的最小可运行用法。",
+      title: 'Badge 基础示例',
+      description: '展示 Badge 的最小可运行用法。',
     },
   },
-  "button-basic": {
-    load: () => import("./components/button/basic"),
+  'button-basic': {
+    load: () => import('./components/button/basic'),
     source: buttonBasicSource,
     meta: {
-      title: "Button 基础示例",
-      description: "展示 Button 的最小可运行用法。",
+      title: 'Button 基础示例',
+      description: '展示 Button 的最小可运行用法。',
     },
   },
-  "input-basic": {
-    load: () => import("./components/input/basic"),
+  'input-basic': {
+    load: () => import('./components/input/basic'),
     source: inputBasicSource,
     meta: {
-      title: "Input 基础示例",
-      description: "展示 Input 的最小可运行用法。",
+      title: 'Input 基础示例',
+      description: '展示 Input 的最小可运行用法。',
     },
   },
-  "textarea-basic": {
-    load: () => import("./components/textarea/basic"),
+  'textarea-basic': {
+    load: () => import('./components/textarea/basic'),
     source: textareaBasicSource,
     meta: {
-      title: "Textarea 基础示例",
-      description: "展示 Textarea 的最小可运行用法。",
+      title: 'Textarea 基础示例',
+      description: '展示 Textarea 的最小可运行用法。',
     },
   },
-  "checkbox-basic": {
-    load: () => import("./components/checkbox/basic"),
+  'checkbox-basic': {
+    load: () => import('./components/checkbox/basic'),
     source: checkboxBasicSource,
     meta: {
-      title: "Checkbox 基础示例",
-      description: "展示 Checkbox 的最小可运行用法。",
+      title: 'Checkbox 基础示例',
+      description: '展示 Checkbox 的最小可运行用法。',
     },
   },
-  "radio-basic": {
-    load: () => import("./components/radio/basic"),
+  'radio-basic': {
+    load: () => import('./components/radio/basic'),
     source: radioBasicSource,
     meta: {
-      title: "Radio 基础示例",
-      description: "展示 Radio 的最小可运行用法。",
+      title: 'Radio 基础示例',
+      description: '展示 Radio 的最小可运行用法。',
     },
   },
-  "grid-basic": {
-    load: () => import("./components/grid/basic"),
+  'grid-basic': {
+    load: () => import('./components/grid/basic'),
     source: gridBasicSource,
     meta: {
-      title: "Grid 基础示例",
-      description: "展示 Grid 的最小可运行用法。",
+      title: 'Grid 基础示例',
+      description: '展示 Grid 的最小可运行用法。',
     },
   },
-  "stack-basic": {
-    load: () => import("./components/stack/basic"),
+  'stack-basic': {
+    load: () => import('./components/stack/basic'),
     source: stackBasicSource,
     meta: {
-      title: "Stack 基础示例",
-      description: "展示 Stack 的最小可运行用法。",
+      title: 'Stack 基础示例',
+      description: '展示 Stack 的最小可运行用法。',
     },
   },
 };
@@ -134,8 +134,6 @@ export const demoRegistry = {
 /**
  * Demo id 列表（供校验脚本使用）
  */
-export const demoIds = Object.freeze(
-  Object.keys(demoRegistry) as Array<keyof typeof demoRegistry>,
-);
+export const demoIds = Object.freeze(Object.keys(demoRegistry) as Array<keyof typeof demoRegistry>);
 
 export type DemoRegistry = typeof demoRegistry;

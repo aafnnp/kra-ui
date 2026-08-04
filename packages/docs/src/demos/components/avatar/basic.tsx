@@ -1,5 +1,5 @@
-import React from "react";
-import { Avatar, AvatarGroup, Box, NativeUIProvider } from "kra-ui";
+import React from 'react';
+import { Avatar, AvatarGroup, Box, NativeUIProvider } from 'kra-ui';
 
 /**
  * Avatar 基础示例
@@ -11,7 +11,7 @@ function AvatarBasicDemo() {
         <Avatar
           size="lg"
           name="张三"
-          source={{ uri: "https://i.pravatar.cc/200?img=12" }}
+          source={{ uri: 'https://i.pravatar.cc/200?img=12' }}
           status="online"
           marginBottom="s"
         />

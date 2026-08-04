@@ -1,6 +1,6 @@
 import React from 'react';
 import Box from '../Box';
-import type {BoxProps} from '../Box';
+import type { BoxProps } from '../Box';
 
 export interface DividerProps extends Omit<BoxProps, 'height' | 'width'> {
   /** 方向：水平或垂直 */
@@ -12,11 +12,7 @@ export interface DividerProps extends Omit<BoxProps, 'height' | 'width'> {
 /**
  * 分割线组件
  */
-function Divider({
-  orientation = 'horizontal',
-  thickness = 1,
-  ...rest
-}: DividerProps) {
+function Divider({ orientation = 'horizontal', thickness = 1, ...rest }: DividerProps) {
   const isHorizontal = orientation === 'horizontal';
 
   return (

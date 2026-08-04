@@ -1,5 +1,5 @@
-import React from "react";
-import { Box, HStack, NativeUIProvider, Text, VStack } from "kra-ui";
+import React from 'react';
+import { Box, HStack, NativeUIProvider, Text, VStack } from 'kra-ui';
 
 /**
  * Stack 基础示例

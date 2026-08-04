@@ -1,6 +1,19 @@
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useReducer } from 'react';
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useReducer,
+} from 'react';
 import type { ToastConfig, ToastItem, ToastShowOptions, ToastStatus } from './types';
-import { createToastItem, findDedupTarget, toastReducer, type ToastManagerDeps, type ToastState } from './ToastManager';
+import {
+  createToastItem,
+  findDedupTarget,
+  toastReducer,
+  type ToastManagerDeps,
+  type ToastState,
+} from './ToastManager';
 import { setToastApi } from './toastApi';
 
 export interface ToastContextValue {
@@ -35,7 +48,7 @@ const defaultDeps: ToastManagerDeps = {
  * Toast Provider
  * - 提供队列状态与 show/dismiss 等方法
  */
-export function ToastProvider({children, config, deps}: ToastProviderProps) {
+export function ToastProvider({ children, config, deps }: ToastProviderProps) {
   const mergedDeps: ToastManagerDeps = useMemo(
     () => ({
       now: deps?.now ?? defaultDeps.now,
@@ -44,15 +57,15 @@ export function ToastProvider({children, config, deps}: ToastProviderProps) {
     [deps?.now, deps?.generateId],
   );
 
-  const initialState: ToastState = useMemo(() => ({toasts: []}), []);
+  const initialState: ToastState = useMemo(() => ({ toasts: [] }), []);
   const [state, dispatch] = useReducer(toastReducer, initialState);
 
   const dismiss = useCallback((id: string) => {
-    dispatch({type: 'DISMISS', id});
+    dispatch({ type: 'DISMISS', id });
   }, []);
 
   const clearAll = useCallback(() => {
-    dispatch({type: 'CLEAR_ALL'});
+    dispatch({ type: 'CLEAR_ALL' });
   }, []);
 
   const show = useCallback(
@@ -60,7 +73,7 @@ export function ToastProvider({children, config, deps}: ToastProviderProps) {
       const now = mergedDeps.now();
       const dedup = findDedupTarget(
         state.toasts,
-        {message: options.message, status: (options.status ?? 'info') as ToastStatus},
+        { message: options.message, status: (options.status ?? 'info') as ToastStatus },
         config,
         now,
       );
@@ -72,7 +85,7 @@ export function ToastProvider({children, config, deps}: ToastProviderProps) {
         ...mergedDeps,
         now: () => now,
       });
-      dispatch({type: 'ADD', item});
+      dispatch({ type: 'ADD', item });
       return item.id;
     },
     [mergedDeps, state.toasts, config],
@@ -131,4 +144,3 @@ export function useToast(): ToastContextValue {
   }
   return ctx;
 }
-

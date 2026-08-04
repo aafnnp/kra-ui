@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 
 /**
  * 兼容兜底示例（用于避免构建阶段引入 React Native 依赖）

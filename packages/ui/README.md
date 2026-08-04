@@ -21,19 +21,19 @@
 
 ## 组件列表
 
-| 布局 | 表单 | 数据展示 | 反馈 | 导航/其他 |
-| --- | --- | --- | --- | --- |
-| Box | Button | Avatar | Alert | Accordion |
-| Flex | Checkbox | Badge | Spinner | Modal |
-| Grid | Input | Card | Rating | Popup |
-| Stack | NumberInput | Code | Toast | Tabs |
-| Center | PasswordInput | Heading | - | Dropdown |
-| Group | PinInput | Highlight | - | - |
-| AspectRatio | Radio | List | - | - |
-| ScrollArea | SegmentedControl | Separator | - | - |
-| - | Switch | Text | - | - |
-| - | Textarea | Divider | - | - |
-| - | Link | - | - | - |
+| 布局        | 表单             | 数据展示  | 反馈    | 导航/其他 |
+| ----------- | ---------------- | --------- | ------- | --------- |
+| Box         | Button           | Avatar    | Alert   | Accordion |
+| Flex        | Checkbox         | Badge     | Spinner | Modal     |
+| Grid        | Input            | Card      | Rating  | Popup     |
+| Stack       | NumberInput      | Code      | Toast   | Tabs      |
+| Center      | PasswordInput    | Heading   | -       | Dropdown  |
+| Group       | PinInput         | Highlight | -       | -         |
+| AspectRatio | Radio            | List      | -       | -         |
+| ScrollArea  | SegmentedControl | Separator | -       | -         |
+| -           | Switch           | Text      | -       | -         |
+| -           | Textarea         | Divider   | -       | -         |
+| -           | Link             | -         | -       | -         |
 
 ## 安装
 
@@ -79,11 +79,7 @@ export default function App() {
 import { NativeUIProvider, darkTheme } from 'kra-ui';
 
 export default function App() {
-  return (
-    <NativeUIProvider theme={darkTheme}>
-      {/* your app */}
-    </NativeUIProvider>
-  );
+  return <NativeUIProvider theme={darkTheme}>{/* your app */}</NativeUIProvider>;
 }
 ```
 

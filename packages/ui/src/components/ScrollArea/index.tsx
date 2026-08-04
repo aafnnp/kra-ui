@@ -8,7 +8,10 @@ export interface ScrollAreaProps extends BoxProps {
   /** 是否显示滚动条，默认 true */
   showsScrollIndicator?: boolean;
   /** ScrollView 原生属性 */
-  scrollViewProps?: Omit<ScrollViewProps, 'horizontal' | 'showsHorizontalScrollIndicator' | 'showsVerticalScrollIndicator'>;
+  scrollViewProps?: Omit<
+    ScrollViewProps,
+    'horizontal' | 'showsHorizontalScrollIndicator' | 'showsVerticalScrollIndicator'
+  >;
 }
 
 /**
@@ -30,7 +33,8 @@ function ScrollArea({
         horizontal={isHorizontal}
         showsHorizontalScrollIndicator={isHorizontal && showsScrollIndicator}
         showsVerticalScrollIndicator={!isHorizontal && showsScrollIndicator}
-        {...scrollViewProps}>
+        {...scrollViewProps}
+      >
         {children}
       </ScrollView>
     </Box>

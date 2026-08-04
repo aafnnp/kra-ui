@@ -1,13 +1,5 @@
-import React, { useState } from "react";
-import {
-  Button,
-  Modal,
-  ModalBody,
-  ModalFooter,
-  ModalHeader,
-  NativeUIProvider,
-  Text,
-} from "kra-ui";
+import React, { useState } from 'react';
+import { Button, Modal, ModalBody, ModalFooter, ModalHeader, NativeUIProvider, Text } from 'kra-ui';
 
 /**
  * Modal 兼容性最小样例

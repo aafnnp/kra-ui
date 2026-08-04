@@ -1,6 +1,6 @@
 import React from 'react';
 import Box from '../Box';
-import type {BoxProps} from '../Box';
+import type { BoxProps } from '../Box';
 
 export interface FlexProps extends BoxProps {
   /** 主轴方向，默认 row */
@@ -17,21 +17,15 @@ export interface FlexProps extends BoxProps {
  * 弹性布局容器
  * 基于 Box 封装，默认 flexDirection="row"
  */
-function Flex({
-  direction = 'row',
-  align,
-  justify,
-  wrap,
-  children,
-  ...rest
-}: FlexProps) {
+function Flex({ direction = 'row', align, justify, wrap, children, ...rest }: FlexProps) {
   return (
     <Box
       flexDirection={direction}
       alignItems={align}
       justifyContent={justify}
       flexWrap={wrap}
-      {...rest}>
+      {...rest}
+    >
       {children}
     </Box>
   );

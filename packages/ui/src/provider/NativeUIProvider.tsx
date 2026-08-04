@@ -55,11 +55,11 @@ export function NativeUIProvider({
   const [colorMode, setColorMode] = useState<ColorMode>(initialColorMode);
 
   const toggleColorMode = useCallback(() => {
-    setColorMode(prev => (prev === 'light' ? 'dark' : 'light'));
+    setColorMode((prev) => (prev === 'light' ? 'dark' : 'light'));
   }, []);
 
   const contextValue = useMemo(
-    () => ({colorMode, toggleColorMode, setColorMode}),
+    () => ({ colorMode, toggleColorMode, setColorMode }),
     [colorMode, toggleColorMode],
   );
 

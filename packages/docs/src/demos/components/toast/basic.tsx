@@ -1,5 +1,5 @@
-import React from "react";
-import { Button, NativeUIProvider, toast } from "kra-ui";
+import React from 'react';
+import { Button, NativeUIProvider, toast } from 'kra-ui';
 
 /**
  * Toast 兼容性最小样例
@@ -7,8 +7,8 @@ import { Button, NativeUIProvider, toast } from "kra-ui";
 function ToastBasicDemo() {
   const handleShowToast = () => {
     toast.info({
-      title: "Toast 最小样例",
-      message: "这是使用 kra-ui Toast 的最小示例。",
+      title: 'Toast 最小样例',
+      message: '这是使用 kra-ui Toast 的最小示例。',
     });
   };
 

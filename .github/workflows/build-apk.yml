@@ -2,7 +2,7 @@ name: Build APK
 
 on:
   push:
-    tags: ["kra-ui@*.*.*"]
+    tags: ['kra-ui@*.*.*']
   workflow_dispatch:
 
 concurrency:

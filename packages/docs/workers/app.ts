@@ -12,7 +12,7 @@ interface DocsWorkerEnv {
 export default {
   async fetch(request: Request, env: DocsWorkerEnv): Promise<Response> {
     if (!env.ASSETS) {
-      return new Response("Missing ASSETS binding", { status: 500 });
+      return new Response('Missing ASSETS binding', { status: 500 });
     }
     return env.ASSETS.fetch(request);
   },
