@@ -6,9 +6,12 @@ import { buttonBasicSource } from "./sources/button";
 import { checkboxBasicSource } from "./sources/checkbox";
 import { gridBasicSource } from "./sources/grid";
 import { inputBasicSource } from "./sources/input";
+import { modalBasicSource } from "./sources/modal";
 import { radioBasicSource } from "./sources/radio";
 import { stackBasicSource } from "./sources/stack";
+import { tabsBasicSource } from "./sources/tabs";
 import { textareaBasicSource } from "./sources/textarea";
+import { toastBasicSource } from "./sources/toast";
 
 /**
  * Demo 注册表最小实现
@@ -16,7 +19,7 @@ import { textareaBasicSource } from "./sources/textarea";
 export const demoRegistry = {
   "modal-basic": {
     load: () => import("./components/modal/basic"),
-    source: "// modal 示例源码待补充",
+    source: modalBasicSource,
     meta: {
       title: "Modal 基础示例",
       description: "展示 Modal 的最小可运行用法。",
@@ -24,7 +27,7 @@ export const demoRegistry = {
   },
   "toast-basic": {
     load: () => import("./components/toast/basic"),
-    source: "// toast 示例源码待补充",
+    source: toastBasicSource,
     meta: {
       title: "Toast 基础示例",
       description: "展示 Toast 的最小可运行用法。",
@@ -32,7 +35,7 @@ export const demoRegistry = {
   },
   "tabs-basic": {
     load: () => import("./components/tabs/basic"),
-    source: "// tabs 示例源码待补充",
+    source: tabsBasicSource,
     meta: {
       title: "Tabs 基础示例",
       description: "展示 Tabs 的最小可运行用法。",

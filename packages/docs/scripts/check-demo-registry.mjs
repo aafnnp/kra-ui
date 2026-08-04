@@ -87,6 +87,53 @@ function collectRegistryKeysFromAst(sourceText) {
   return ids;
 }
 
+/**
+ * 收集仍为占位符的 demo source（例如 "// xxx 示例源码待补充"）
+ * @param {string} sourceText
+ * @returns {Set<string>}
+ */
+function collectPlaceholderSourcesFromAst(sourceText) {
+  const sourceFile = ts.createSourceFile(
+    "registry.ts",
+    sourceText,
+    ts.ScriptTarget.ESNext,
+    true,
+    ts.ScriptKind.TS,
+  );
+
+  const placeholders = new Set();
+  const placeholderPattern = /待补充|TODO|待完善/;
+
+  /**
+   * @param {import("typescript").Node} node
+   */
+  function walk(node) {
+    if (
+      ts.isVariableDeclaration(node) &&
+      ts.isIdentifier(node.name) &&
+      node.name.text === "demoRegistry" &&
+      node.initializer &&
+      ts.isObjectLiteralExpression(node.initializer)
+    ) {
+      for (const prop of node.initializer.properties) {
+        if (!ts.isPropertyAssignment(prop) || !ts.isIdentifier(prop.name)) {
+          continue;
+        }
+        if (prop.name.text !== "source" || !ts.isStringLiteral(prop.initializer)) {
+          continue;
+        }
+        if (placeholderPattern.test(prop.initializer.text)) {
+          placeholders.add(prop.initializer.text);
+        }
+      }
+    }
+    ts.forEachChild(node, walk);
+  }
+
+  walk(sourceFile);
+  return placeholders;
+}
+
 const registrySource = readFileSync(registryFilePath, "utf8");
 const registeredIds = collectRegistryKeysFromAst(registrySource);
 
@@ -108,6 +155,17 @@ for (const mdxFilePath of mdxFiles) {
 if (missingIds.size > 0) {
   for (const demoId of missingIds) {
     console.error(`E_DEMO_ID_UNREGISTERED ${demoId}`);
+  }
+  process.exit(1);
+}
+
+/**
+ * 校验 demoRegistry 中不存在占位符源码
+ */
+const placeholderSources = collectPlaceholderSourcesFromAst(registrySource);
+if (placeholderSources.size > 0) {
+  for (const source of placeholderSources) {
+    console.error(`E_DEMO_SOURCE_PLACEHOLDER ${source}`);
   }
   process.exit(1);
 }

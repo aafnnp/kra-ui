@@ -15,7 +15,7 @@
 
 - 基于 `@shopify/restyle` 构建，支持强类型主题系统
 - 内置亮色 / 暗色主题，开箱即用
-- 30+ 常用组件，覆盖布局、表单、反馈等场景
+- 40+ 常用组件，覆盖布局、表单、反馈等场景
 - 使用 TypeScript 编写，提供完整类型定义
 - 支持 React Native 新架构
 
@@ -24,16 +24,18 @@
 | 布局 | 表单 | 数据展示 | 反馈 | 导航/其他 |
 | --- | --- | --- | --- | --- |
 | Box | Button | Avatar | Alert | Accordion |
-| Flex | Checkbox | Badge | Spinner | Modal |
-| Grid | Input | Card | Rating | Popup |
-| Stack | NumberInput | Code | Toast | Tabs |
-| Center | PasswordInput | Heading | - | Dropdown |
-| Group | PinInput | Highlight | - | - |
-| AspectRatio | Radio | List | - | - |
-| ScrollArea | SegmentedControl | Separator | - | - |
-| - | Switch | Text | - | - |
-| - | Textarea | Divider | - | - |
-| - | Link | - | - | - |
+| Flex | Checkbox | AvatarGroup | Spinner | Modal |
+| Grid | Input | Badge | Rating | Popup |
+| Stack | NumberInput | Card | Toast | Tabs |
+| Center | PasswordInput | Code | - | Dropdown |
+| Group | PinInput | Heading | - | PageContainer |
+| AspectRatio | Radio | Highlight | - | - |
+| ScrollArea | SegmentedControl | List | - | - |
+| - | Switch | Separator | - | - |
+| - | Textarea | Text | - | - |
+| - | Link | Divider | - | - |
+| - | - | Steps | - | - |
+| - | - | Icon（含 30+ 图标） | - | - |
 
 ## 安装
 
@@ -94,7 +96,7 @@ native-ui/
 ├── packages/
 │   ├── ui/          # 组件库源码
 │   ├── example/     # Expo 示例应用
-│   └── docs/        # VitePress 文档站点
+│   └── docs/        # Astro 文档站点
 ├── .changeset/      # Changesets 版本管理
 └── .github/         # CI/CD 工作流
 ```
