@@ -4,6 +4,7 @@
 
 # Astro
 /dist/
+/.astro/
 
 # Cloudflare
 .mf
