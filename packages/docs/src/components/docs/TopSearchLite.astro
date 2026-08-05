@@ -1,5 +1,21 @@
 ---
-import { searchItems } from "./search-index";
+import { getDocsComponentSlugs, guideNavItems, toComponentTitle } from "./nav";
+
+// 搜索索引由 docs 内容集合在构建期推导，避免与导航数据重复维护
+const componentSlugs = await getDocsComponentSlugs();
+
+const searchItems = [
+  ...guideNavItems.map((item) => ({
+    title: item.title,
+    path: item.path,
+    group: "guide" as const,
+  })),
+  ...componentSlugs.map((slug) => ({
+    title: `${toComponentTitle(slug)} 组件`,
+    path: `/guide/components/${slug}`,
+    group: "component" as const,
+  })),
+];
 ---
 
 <div class="doc-top-search">
@@ -8,10 +24,21 @@ import { searchItems } from "./search-index";
     id="doc-search-input"
     class="doc-top-search__input"
     type="search"
+    role="combobox"
+    aria-autocomplete="list"
+    aria-expanded="false"
+    aria-controls="doc-top-search-results"
+    aria-activedescendant=""
     placeholder="搜索组件名或页面标题..."
     autocomplete="off"
   />
-  <ul id="doc-top-search-results" class="doc-top-search__results" hidden></ul>
+  <ul
+    id="doc-top-search-results"
+    class="doc-top-search__results"
+    role="listbox"
+    aria-label="搜索结果"
+    hidden
+  ></ul>
 </div>
 
 <script define:vars={{ searchItems }}>
@@ -20,12 +47,39 @@ import { searchItems } from "./search-index";
 
   if (inputEl instanceof HTMLInputElement && resultEl) {
     const safeItems = Array.isArray(searchItems) ? searchItems : [];
+    let activeIndex = -1;
+    let currentMatches = [];
+
+    const setActiveIndex = (nextIndex) => {
+      const options = Array.from(resultEl.querySelectorAll("a[role='option']"));
+
+      if (activeIndex >= 0 && activeIndex < options.length) {
+        options[activeIndex].removeAttribute("aria-selected");
+      }
+
+      activeIndex = nextIndex;
+
+      if (activeIndex >= 0 && activeIndex < options.length) {
+        options[activeIndex].setAttribute("aria-selected", "true");
+        inputEl.setAttribute("aria-activedescendant", options[activeIndex].id);
+      } else {
+        inputEl.setAttribute("aria-activedescendant", "");
+      }
+    };
+
+    const closeResults = () => {
+      resultEl.innerHTML = "";
+      resultEl.hidden = true;
+      inputEl.setAttribute("aria-expanded", "false");
+      inputEl.setAttribute("aria-activedescendant", "");
+      activeIndex = -1;
+      currentMatches = [];
+    };
 
     const renderResults = (keyword) => {
       const normalized = keyword.trim().toLowerCase();
       if (!normalized) {
-        resultEl.innerHTML = "";
-        resultEl.hidden = true;
+        closeResults();
         return;
       }
 
@@ -36,18 +90,27 @@ import { searchItems } from "./search-index";
         );
       });
 
+      currentMatches = matched;
       resultEl.hidden = false;
+      inputEl.setAttribute("aria-expanded", "true");
+      activeIndex = -1;
+
       if (matched.length === 0) {
-        resultEl.innerHTML = `<li class="doc-top-search__empty">无匹配结果</li>`;
+        resultEl.innerHTML = `<li class="doc-top-search__empty" role="presentation">无匹配结果</li>`;
         return;
       }
 
       resultEl.innerHTML = matched
         .slice(0, 12)
-        .map((item) => {
+        .map((item, index) => {
           return `
-            <li>
-              <a href="${item.path}">
+            <li role="presentation">
+              <a
+                id="doc-top-search-result-${index}"
+                href="${item.path}"
+                role="option"
+                aria-selected="false"
+              >
                 <span>${item.title}</span>
                 <small>${item.group === "guide" ? "Guide" : "Component"}</small>
               </a>
@@ -55,6 +118,13 @@ import { searchItems } from "./search-index";
           `;
         })
         .join("");
+    };
+
+    const navigateTo = (index) => {
+      const item = currentMatches[index];
+      if (item) {
+        window.location.href = item.path;
+      }
     };
 
     inputEl.addEventListener("input", (event) => {
@@ -65,12 +135,33 @@ import { searchItems } from "./search-index";
       renderResults(target.value);
     });
 
+    inputEl.addEventListener("keydown", (event) => {
+      if (resultEl.hidden || currentMatches.length === 0) {
+        return;
+      }
+
+      if (event.key === "ArrowDown") {
+        event.preventDefault();
+        setActiveIndex(activeIndex + 1 >= Math.min(currentMatches.length, 12) ? 0 : activeIndex + 1);
+      } else if (event.key === "ArrowUp") {
+        event.preventDefault();
+        setActiveIndex(activeIndex - 1 < 0 ? Math.min(currentMatches.length, 12) - 1 : activeIndex - 1);
+      } else if (event.key === "Enter") {
+        event.preventDefault();
+        if (activeIndex >= 0) {
+          navigateTo(activeIndex);
+        }
+      } else if (event.key === "Escape") {
+        closeResults();
+      }
+    });
+
     document.addEventListener("click", (event) => {
       if (!(event.target instanceof Node)) {
         return;
       }
       if (!resultEl.contains(event.target) && event.target !== inputEl) {
-        resultEl.hidden = true;
+        closeResults();
       }
     });
   }

@@ -1,17 +1,21 @@
 /**
- * Avatar 示例源码文本
+ * avatar 示例源码文本
+ * 本文件由 scripts/sync-demo-sources.mjs 自动生成，请勿手动修改。
  */
-export const avatarBasicSource = `import React from "react";
-import { Avatar, AvatarGroup, Box, NativeUIProvider } from "kra-ui";
+export const avatarBasicSource = `import React from 'react';
+import { Avatar, AvatarGroup, Box, NativeUIProvider } from 'kra-ui';
 
-export default function AvatarBasicDemo() {
+/**
+ * Avatar 基础示例
+ */
+function AvatarBasicDemo() {
   return (
     <NativeUIProvider>
       <Box>
         <Avatar
           size="lg"
           name="张三"
-          source={{ uri: "https://i.pravatar.cc/200?img=12" }}
+          source={{ uri: 'https://i.pravatar.cc/200?img=12' }}
           status="online"
           marginBottom="s"
         />
@@ -25,4 +29,6 @@ export default function AvatarBasicDemo() {
     </NativeUIProvider>
   );
 }
+
+export default AvatarBasicDemo;
 `;

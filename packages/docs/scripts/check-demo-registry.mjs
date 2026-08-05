@@ -5,7 +5,8 @@ import ts from "typescript";
 
 const docsRootDir = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const docsContentDir = resolve(docsRootDir, "src/content/docs");
-const registryFilePath = resolve(docsRootDir, "src/demos/registry.ts");
+// demo 注册表已下沉到共享包 packages/demos
+const registryFilePath = resolve(docsRootDir, "../demos/src/registry.ts");
 const migrationMapPath = resolve(
   docsRootDir,
   "../../docs/superpowers/specs/2026-03-27-docs-migration-map.md",
@@ -172,9 +173,27 @@ if (placeholderSources.size > 0) {
 
 /**
  * 校验迁移台账中 Task5 批次A路由状态
+ * 表格解析容忍列对齐空格（markdown 表格可能被 prettier/编辑器重新对齐）
  */
 const migrationMapSource = readFileSync(migrationMapPath, "utf8");
 const migrationMapLines = migrationMapSource.split("\n");
+
+/**
+ * 将 markdown 表格行拆分为去除首尾空格的单元格数组
+ * @param {string} line
+ * @returns {string[] | null}
+ */
+function parseTableRow(line) {
+  const trimmed = line.trim();
+  if (!trimmed.startsWith("|") || !trimmed.endsWith("|")) {
+    return null;
+  }
+  return trimmed
+    .slice(1, -1)
+    .split("|")
+    .map((cell) => cell.replace(/`/g, "").trim());
+}
+
 for (const slug of batchAComponentSlugs) {
   const route = `/guide/components/${slug}`;
   const mdxPath = resolve(docsContentDir, `guide/components/${slug}.mdx`);
@@ -183,10 +202,17 @@ for (const slug of batchAComponentSlugs) {
     process.exit(1);
   }
 
-  const routeRow = migrationMapLines.find(
-    (line) => line.includes(`| \`${route}\` | \`${route}\` |`) && line.includes("| 组件 |"),
-  );
-  if (!routeRow || !routeRow.includes("| 已迁移 |") || !routeRow.includes("| 通过")) {
+  const routeRow = migrationMapLines
+    .map(parseTableRow)
+    .find(
+      (cells) =>
+        cells &&
+        cells.length >= 5 &&
+        cells[0] === route &&
+        cells[1] === route &&
+        cells[2] === "组件",
+    );
+  if (!routeRow || routeRow[3] !== "已迁移" || !routeRow[4]?.startsWith("通过")) {
     console.error(`E_MIGRATION_MAP_MISMATCH STATUS_OR_ACCEPTANCE ${route}`);
     process.exit(1);
   }

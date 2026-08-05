@@ -1,13 +1,13 @@
 ---
 import DemoRenderer from "./DemoRenderer";
-import { demoRegistry } from "../../demos/registry";
+import { demoRegistry, type DemoId } from "../../demos/registry";
 
 interface Props {
-  id: string;
+  id: DemoId;
 }
 
 const { id } = Astro.props as Props;
-const registryEntry = demoRegistry[id as keyof typeof demoRegistry];
+const registryEntry = demoRegistry[id];
 const sourceCode = registryEntry?.source ?? `// 未找到 demo: ${id}`;
 const sourceLanguage = "tsx";
 const isSourceOpenByDefault = Astro.url.pathname === "/";

@@ -1,18 +1,14 @@
 /**
- * Modal 示例源码文本
+ * modal 示例源码文本
+ * 本文件由 scripts/sync-demo-sources.mjs 自动生成，请勿手动修改。
  */
-export const modalBasicSource = `import React, { useState } from "react";
-import {
-  Button,
-  Modal,
-  ModalBody,
-  ModalFooter,
-  ModalHeader,
-  NativeUIProvider,
-  Text,
-} from "kra-ui";
+export const modalBasicSource = `import React, { useState } from 'react';
+import { Button, Modal, ModalBody, ModalFooter, ModalHeader, NativeUIProvider, Text } from 'kra-ui';
 
-export default function ModalBasicDemo() {
+/**
+ * Modal 兼容性最小样例
+ */
+function ModalBasicDemo() {
   const [visible, setVisible] = useState(false);
 
   return (
@@ -32,4 +28,6 @@ export default function ModalBasicDemo() {
     </NativeUIProvider>
   );
 }
+
+export default ModalBasicDemo;
 `;

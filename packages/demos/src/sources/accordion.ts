@@ -1,10 +1,14 @@
 /**
- * Accordion 示例源码文本
+ * accordion 示例源码文本
+ * 本文件由 scripts/sync-demo-sources.mjs 自动生成，请勿手动修改。
  */
-export const accordionBasicSource = `import React from "react";
-import { Accordion, NativeUIProvider, Text } from "kra-ui";
+export const accordionBasicSource = `import React from 'react';
+import { Accordion, NativeUIProvider, Text } from 'kra-ui';
 
-export default function AccordionBasicDemo() {
+/**
+ * Accordion 基础示例
+ */
+function AccordionBasicDemo() {
   return (
     <NativeUIProvider>
       <Accordion>
@@ -18,4 +22,6 @@ export default function AccordionBasicDemo() {
     </NativeUIProvider>
   );
 }
+
+export default AccordionBasicDemo;
 `;

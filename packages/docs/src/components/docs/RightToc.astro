@@ -40,8 +40,12 @@
               return;
             }
             if (entry.isIntersecting) {
-              links.forEach((link) => link.removeAttribute("data-active"));
+              links.forEach((link) => {
+                link.removeAttribute("data-active");
+                link.removeAttribute("aria-current");
+              });
               matchedLink.setAttribute("data-active", "true");
+              matchedLink.setAttribute("aria-current", "true");
             }
           });
         },

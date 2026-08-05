@@ -1,10 +1,14 @@
 /**
- * Grid 示例源码文本
+ * grid 示例源码文本
+ * 本文件由 scripts/sync-demo-sources.mjs 自动生成，请勿手动修改。
  */
-export const gridBasicSource = `import React from "react";
-import { Box, Grid, NativeUIProvider, Text } from "kra-ui";
+export const gridBasicSource = `import React from 'react';
+import { Box, Grid, NativeUIProvider, Text } from 'kra-ui';
 
-export default function GridBasicDemo() {
+/**
+ * Grid 基础示例
+ */
+function GridBasicDemo() {
   return (
     <NativeUIProvider>
       <Grid columns={2} spacing="s">
@@ -24,4 +28,6 @@ export default function GridBasicDemo() {
     </NativeUIProvider>
   );
 }
+
+export default GridBasicDemo;
 `;

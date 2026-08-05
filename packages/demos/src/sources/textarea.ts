@@ -1,11 +1,15 @@
 /**
- * Textarea 示例源码文本
+ * textarea 示例源码文本
+ * 本文件由 scripts/sync-demo-sources.mjs 自动生成，请勿手动修改。
  */
-export const textareaBasicSource = `import React, { useState } from "react";
-import { Box, NativeUIProvider, Textarea } from "kra-ui";
+export const textareaBasicSource = `import React, { useState } from 'react';
+import { Box, NativeUIProvider, Textarea } from 'kra-ui';
 
-export default function TextareaBasicDemo() {
-  const [value, setValue] = useState("");
+/**
+ * Textarea 基础示例
+ */
+function TextareaBasicDemo() {
+  const [value, setValue] = useState('');
 
   return (
     <NativeUIProvider>
@@ -22,4 +26,6 @@ export default function TextareaBasicDemo() {
     </NativeUIProvider>
   );
 }
+
+export default TextareaBasicDemo;
 `;

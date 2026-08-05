@@ -1,11 +1,12 @@
 ---
-import { componentSlugs, guideNavItems, toComponentTitle } from "./nav";
+import { getDocsComponentSlugs, guideNavItems, toComponentTitle } from "./nav";
 
 interface Props {
   currentPath: string;
 }
 
 const { currentPath } = Astro.props as Props;
+const componentSlugs = await getDocsComponentSlugs();
 
 /**
  * 是否命中当前路径

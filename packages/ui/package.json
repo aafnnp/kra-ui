@@ -27,6 +27,7 @@
     "lint": "tsc --noEmit",
     "test": "jest",
     "test:watch": "jest --watch",
+    "check:coverage": "node scripts/check-test-coverage.mjs",
     "prepublishOnly": "bob build",
     "prepack": "cp ../../README.md ."
   },

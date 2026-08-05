@@ -14,12 +14,13 @@ const corePagesRequiredFiles = [
 ];
 /**
  * 高风险组件 demo smoke 检查所需文件
+ * demo 层已下沉到共享包 @kra-ui/demos
  */
 const riskyDemosRequiredFiles = [
-  "src/demos/registry.ts",
-  "src/demos/components/modal/basic.tsx",
-  "src/demos/components/toast/basic.tsx",
-  "src/demos/components/tabs/basic.tsx",
+  "../demos/src/registry.ts",
+  "../demos/src/components/modal/basic.tsx",
+  "../demos/src/components/toast/basic.tsx",
+  "../demos/src/components/tabs/basic.tsx",
 ];
 /**
  * 高风险 demo 必须注册的 id
@@ -88,7 +89,7 @@ if (missingFiles.length > 0) {
 }
 
 if (scope === "risky-demos" || scope === "full") {
-  const registryPath = resolve(docsRootDir, "src/demos/registry.ts");
+  const registryPath = resolve(docsRootDir, "../demos/src/registry.ts");
   const registryContent = readFileSync(registryPath, "utf8");
   const missingRiskyIds = riskyDemoIds.filter(
     (demoId) => !createRegistryKeyRegex(demoId).test(registryContent),

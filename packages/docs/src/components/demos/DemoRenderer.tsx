@@ -1,10 +1,8 @@
 import React, { type ComponentType, useEffect, useState } from 'react';
-import { demoRegistry } from '../../demos/registry';
-
-type DemoId = keyof typeof demoRegistry;
+import { demoRegistry, type DemoId } from '../../demos/registry';
 
 interface DemoRendererProps {
-  demoId: string;
+  demoId: DemoId;
 }
 
 /**
@@ -38,7 +36,7 @@ export default function DemoRenderer({ demoId }: DemoRendererProps) {
       }
     }
 
-    const entry = demoRegistry[demoId as DemoId];
+    const entry = demoRegistry[demoId];
     if (!entry) {
       setLoadError(true);
       setLoadErrorMessage('未在 demoRegistry 中找到对应 id');

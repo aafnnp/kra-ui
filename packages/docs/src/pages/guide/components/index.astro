@@ -1,55 +1,8 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { getDocsComponentSlugs, toComponentTitle } from "../../../components/docs/nav";
 
-const componentSlugs = [
-  "accordion",
-  "alert",
-  "aspect-ratio",
-  "avatar",
-  "badge",
-  "box",
-  "button",
-  "card",
-  "center",
-  "checkbox",
-  "code",
-  "divider",
-  "dropdown",
-  "flex",
-  "grid",
-  "group",
-  "heading",
-  "highlight",
-  "icon",
-  "input",
-  "list",
-  "link",
-  "modal",
-  "number-input",
-  "page-container",
-  "password-input",
-  "pin-input",
-  "popup",
-  "radio",
-  "rating",
-  "scroll-area",
-  "segmented-control",
-  "separator",
-  "spinner",
-  "stack",
-  "steps",
-  "switch",
-  "tabs",
-  "text",
-  "textarea",
-  "toast",
-];
-
-function toLabel(slug: string) {
-  const words = slug.split("-");
-  const titleWords = words.map((w) => (w ? w[0].toUpperCase() + w.slice(1) : w));
-  return `${titleWords.join(" ")} 组件`;
-}
+const componentSlugs = await getDocsComponentSlugs();
 ---
 <BaseLayout title="组件" canonical="https://kra-ui.dev/guide/components">
   <h1>组件文档</h1>
@@ -58,7 +11,7 @@ function toLabel(slug: string) {
   <ul>
     {componentSlugs.map((slug) => (
       <li>
-        <a href={`/guide/components/${slug}`}>{toLabel(slug)}</a>
+        <a href={`/guide/components/${slug}`}>{toComponentTitle(slug)} 组件</a>
       </li>
     ))}
   </ul>

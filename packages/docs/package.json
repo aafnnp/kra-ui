@@ -10,6 +10,7 @@
   "scripts": {
     "check:astro-bootstrap": "node scripts/check-astro-bootstrap.mjs",
     "check:demo-registry": "node scripts/check-demo-registry.mjs",
+    "check:demo-sources": "node ../demos/scripts/sync-demo-sources.mjs --check",
     "check:links": "node scripts/check-links.mjs",
     "check:legacy": "node scripts/check-legacy.mjs",
     "check:redirects": "node scripts/check-redirects.mjs",
@@ -17,7 +18,7 @@
     "check:smoke": "node scripts/check-smoke.mjs --scope full",
     "check:smoke:core": "node scripts/check-smoke.mjs --scope core-pages",
     "check:smoke:risky": "node scripts/check-smoke.mjs --scope risky-demos",
-    "check:release": "pnpm run check:legacy && pnpm run check:smoke && pnpm run check:redirects && pnpm run check:seo",
+    "check:release": "pnpm run check:legacy && pnpm run check:demo-registry && pnpm run check:demo-sources && pnpm run check:smoke && pnpm run check:redirects && pnpm run check:seo",
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
@@ -30,6 +31,7 @@
     "clean": "rm -rf dist .astro"
   },
   "dependencies": {
+    "@kra-ui/demos": "workspace:*",
     "isbot": "^5.1.32",
     "kra-ui": "workspace:^",
     "react": "^18.3.1",

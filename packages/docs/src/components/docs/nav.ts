@@ -1,55 +1,26 @@
 /**
  * 文档导航数据：用于左侧导航树与顶部搜索索引
  */
+import { getCollection } from 'astro:content';
+
 export const guideNavItems = [
   { title: '快速开始', path: '/guide/getting-started' },
   { title: '主题系统', path: '/guide/theme' },
   { title: '迁移指南', path: '/guide/migration' },
 ] as const;
 
-export const componentSlugs = [
-  'accordion',
-  'alert',
-  'aspect-ratio',
-  'avatar',
-  'badge',
-  'box',
-  'button',
-  'card',
-  'center',
-  'checkbox',
-  'code',
-  'divider',
-  'dropdown',
-  'flex',
-  'grid',
-  'group',
-  'heading',
-  'highlight',
-  'icon',
-  'input',
-  'link',
-  'list',
-  'modal',
-  'number-input',
-  'page-container',
-  'password-input',
-  'pin-input',
-  'popup',
-  'radio',
-  'rating',
-  'scroll-area',
-  'segmented-control',
-  'separator',
-  'spinner',
-  'stack',
-  'steps',
-  'switch',
-  'tabs',
-  'text',
-  'textarea',
-  'toast',
-] as const;
+/**
+ * 从 docs 内容集合推导组件 slug 列表（构建期），
+ * 新增组件文档页后无需再手动同步导航 / 搜索索引。
+ */
+export async function getDocsComponentSlugs(): Promise<string[]> {
+  const entries = await getCollection('docs');
+  return entries
+    .map((entry) => entry.id)
+    .filter((id) => id.startsWith('guide/components/'))
+    .map((id) => id.replace('guide/components/', ''))
+    .sort();
+}
 
 /**
  * 组件 slug 转展示名称

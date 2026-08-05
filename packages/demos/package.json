@@ -1,0 +1,24 @@
+{
+  "name": "@kra-ui/demos",
+  "version": "0.1.0",
+  "private": true,
+  "description": "kra-ui 可复用 demo 层：最小兼容样例组件 + 自动生成的展示源码 + 注册表",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./src/registry.ts",
+  "types": "./src/registry.ts",
+  "exports": {
+    ".": "./src/registry.ts",
+    "./components/*": "./src/components/*",
+    "./sources/*": "./src/sources/*",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "sync:sources": "node scripts/sync-demo-sources.mjs --write",
+    "check:sources": "node scripts/sync-demo-sources.mjs --check"
+  },
+  "dependencies": {
+    "kra-ui": "workspace:*",
+    "react": "^18.3.1"
+  }
+}

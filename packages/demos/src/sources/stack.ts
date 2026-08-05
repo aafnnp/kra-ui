@@ -1,10 +1,14 @@
 /**
- * Stack 示例源码文本
+ * stack 示例源码文本
+ * 本文件由 scripts/sync-demo-sources.mjs 自动生成，请勿手动修改。
  */
-export const stackBasicSource = `import React from "react";
-import { Box, HStack, NativeUIProvider, Text, VStack } from "kra-ui";
+export const stackBasicSource = `import React from 'react';
+import { Box, HStack, NativeUIProvider, Text, VStack } from 'kra-ui';
 
-export default function StackBasicDemo() {
+/**
+ * Stack 基础示例
+ */
+function StackBasicDemo() {
   return (
     <NativeUIProvider>
       <VStack space="m">
@@ -21,4 +25,6 @@ export default function StackBasicDemo() {
     </NativeUIProvider>
   );
 }
+
+export default StackBasicDemo;
 `;

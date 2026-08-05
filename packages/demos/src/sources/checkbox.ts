@@ -1,10 +1,14 @@
 /**
- * Checkbox 示例源码文本
+ * checkbox 示例源码文本
+ * 本文件由 scripts/sync-demo-sources.mjs 自动生成，请勿手动修改。
  */
-export const checkboxBasicSource = `import React, { useState } from "react";
-import { Box, Checkbox, NativeUIProvider } from "kra-ui";
+export const checkboxBasicSource = `import React, { useState } from 'react';
+import { Box, Checkbox, NativeUIProvider } from 'kra-ui';
 
-export default function CheckboxBasicDemo() {
+/**
+ * Checkbox 基础示例
+ */
+function CheckboxBasicDemo() {
   const [checked, setChecked] = useState(false);
 
   return (
@@ -22,4 +26,6 @@ export default function CheckboxBasicDemo() {
     </NativeUIProvider>
   );
 }
+
+export default CheckboxBasicDemo;
 `;

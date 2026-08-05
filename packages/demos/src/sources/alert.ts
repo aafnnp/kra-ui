@@ -1,10 +1,14 @@
 /**
- * Alert 示例源码文本
+ * alert 示例源码文本
+ * 本文件由 scripts/sync-demo-sources.mjs 自动生成，请勿手动修改。
  */
-export const alertBasicSource = `import React from "react";
-import { Alert, Box, Button, NativeUIProvider } from "kra-ui";
+export const alertBasicSource = `import React from 'react';
+import { Alert, Box, Button, NativeUIProvider } from 'kra-ui';
 
-export default function AlertBasicDemo() {
+/**
+ * Alert 基础示例
+ */
+function AlertBasicDemo() {
   return (
     <NativeUIProvider>
       <Box>
@@ -22,4 +26,6 @@ export default function AlertBasicDemo() {
     </NativeUIProvider>
   );
 }
+
+export default AlertBasicDemo;
 `;

@@ -12,7 +12,7 @@
     "format:check": "node ./scripts/prettier-check-changed.mjs",
     "typecheck": "pnpm --filter kra-ui lint && pnpm --filter kra-ui-example typecheck && pnpm --filter kra-ui-docs typecheck",
     "test": "pnpm --filter kra-ui test -- --ci --runInBand --watchman=false",
-    "ci": "pnpm format:check && pnpm lint:eslint && pnpm typecheck && pnpm test && pnpm build",
+    "ci": "pnpm format:check && pnpm lint:eslint && pnpm typecheck && pnpm test && pnpm --filter kra-ui check:coverage && pnpm build",
     "clean": "pnpm -r clean",
     "changeset": "changeset",
     "version-packages": "changeset version",
