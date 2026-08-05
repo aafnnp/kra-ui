@@ -1,5 +1,16 @@
 # kra-ui
 
+## 1.0.2
+
+### Patch Changes
+
+- 文档站（`packages/docs`）：demo 层下沉为共享包 `@kra-ui/demos`（组件 + 自动生成的展示源码 + 注册表），docs 通过 workspace 依赖消费；新增 demo 源码自动同步脚本（`sync-demo-sources.mjs`）与占位符/漂移门禁。
+- 文档站：左侧导航与顶部搜索的组件列表改由 docs 内容集合（`getCollection`）在构建期推导，新增组件文档页无需再同步导航数据；`DemoBlock` 的 `demoId` 改为 `DemoId` 字面量联合类型，编译期约束。
+- 文档站：`TopSearchLite` 补充 combobox/listbox ARIA 语义与键盘导航（↑/↓/Enter/Esc）；`RightToc` 激活项增加 `aria-current`。
+- 文档站：`check-demo-registry` 迁移台账校验改为容忍表格列对齐空格。
+- 质量：新增组件测试覆盖守卫 `check-test-coverage.mjs`（`packages/ui`，接入 CI），防止新增组件漏测。
+- 文档站：`packages/docs/.astro/` 生成产物加入 `.gitignore` 并停止跟踪。
+
 ## 1.0.1
 
 ### Patch Changes
